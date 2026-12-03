@@ -61,6 +61,32 @@ const faq: readonly FaqEntry[] = [
       ".",
     ],
   },
+  {
+    question: "When should I stop buying a 1-inch 16×25×1 filter?",
+    answer: [
+      "Stay with 1-inch when the cabinet is 1-inch, MERV 8 or 11 meets the house, and you will change the pad. Stop when you want MERV 13 as a lifestyle, when the pad is always packed at 30 days, or when the installer already noted high static. The next page is ",
+      { href: "/1-inch-vs-4-inch-merv-13", label: "upgrading the cabinet" },
+      ", or the ",
+      { href: "/16x25x4-furnace-filters", label: "16×25×4 comparison" },
+      " if that cabinet is already installed.",
+    ],
+  },
+  {
+    question: "Will a 16×20×1 filter fit a 16×25×1 slot?",
+    answer: [
+      "No. A 16×20 rack is a different opening from 16×25. Measure the opening, then use the ",
+      { href: "/16x20x1-furnace-filters", label: "16×20×1 comparison" },
+      " for that slot.",
+    ],
+  },
+  {
+    question: "Is a 14×25×1 the same slot as a 16×25×1?",
+    answer: [
+      "No. A 14×25 rack is a common upflow closet face, not this 16-inch rack. Measure the opening, then use the ",
+      { href: "/14x25x1-furnace-filters", label: "14×25×1 comparison" },
+      ".",
+    ],
+  },
 ];
 
 export const metadata: Metadata = {
@@ -84,7 +110,7 @@ export default function Size16x25Page() {
       <GuideHero
         kicker="Common size"
         title="16×25×1 furnace filters, compared without fake scores"
-        dek="The hardware-store default. Same face, three MERV classes, three brand classes — and an actual size that is not 16 by 25."
+        dek="A nominal 16×25×1 is usually about 15½ × 24½ × ¾ inches. Most homes with a healthy return should buy MERV 11."
       />
 
       <div className="prose-fit mt-10">
