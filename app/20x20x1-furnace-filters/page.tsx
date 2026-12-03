@@ -49,6 +49,28 @@ const faq: readonly FaqEntry[] = [
       "No. The five-inch height gap versus 20×25×1 is the usual mix-up. Hardware-store walls stock the rectangle first. A filter that “almost” fits either leaks or collapses. Confirm the square slot. The airflow arrow still points at the equipment, not at the room. A backwards square still fits. It loads faster and can dump dust into the blower.",
     ],
   },
+  {
+    question: "When should I stop buying a 1-inch 20×20×1 filter?",
+    answer: [
+      "Stay with 1-inch when the cabinet is 1-inch, MERV 8 or 11 meets the house, the frame stays rigid, and you will change the pad even when the grille needs a chair. Stop when you want MERV 13 as a lifestyle, when the pad is always packed at 30 days, or when the installer already noted high static. The next page is ",
+      { href: "/1-inch-vs-4-inch-merv-13", label: "upgrading the cabinet" },
+      ", and only if that return can take the depth.",
+    ],
+  },
+  {
+    question: "What does MPR 1000 mean on a 20×20×1 filter?",
+    answer: [
+      "Treat MPR 1000 as the everyday MERV 11-class pad. Higher MPR 1-inch SKUs are the pressure-drop experiment.",
+    ],
+  },
+  {
+    question: "Can a ceiling return take a 20×20×4 filter?",
+    answer: [
+      "Often no. A ceiling grille often cannot take a media cabinet without a remodel. If a technician already installed a deep rack, do not keep stuffing 1-inch pads in it. Use the ",
+      { href: "/20x20x4-furnace-filters", label: "20×20×4 comparison" },
+      ".",
+    ],
+  },
 ];
 
 export const metadata: Metadata = {
@@ -72,7 +94,7 @@ export default function Size20x20Page() {
       <GuideHero
         kicker="20×20 face"
         title="20×20×1 furnace filters, compared without fake scores"
-        dek="A common 1-inch square return. Same opening, three MERV classes, three brand classes — and an actual size that is not 20 by 20."
+        dek="A nominal 20×20×1 is usually about 19½ × 19½ × ¾ inches. Most homes with a healthy return should buy MERV 11."
       />
 
       <div className="prose-fit mt-10">
