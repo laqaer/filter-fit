@@ -2,24 +2,38 @@ import type { MetadataRoute } from "next";
 import { guides } from "@/lib/guides";
 import { site } from "@/lib/site";
 
-const staticRoutes = ["/", "/about", "/privacy"] as const;
+const homePageSourceUpdated = "2026-11-26";
 
-// Build-time metadata route for Next.js static export.
 export const dynamic = "force-static";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const lastModified = new Date(site.contentUpdated);
+  const homeUpdated = guides.reduce(
+    (newest, guide) => (guide.updated > newest ? guide.updated : newest),
+    homePageSourceUpdated,
+  );
 
   return [
-    ...staticRoutes.map((path) => ({
-      url: `${site.url}${path === "/" ? "" : path}`,
-      lastModified,
-      changeFrequency: "monthly" as const,
-      priority: path === "/" ? 1 : 0.6,
-    })),
+    {
+      url: site.url,
+      lastModified: homeUpdated,
+      changeFrequency: "monthly",
+      priority: 1,
+    },
+    {
+      url: `${site.url}/about`,
+      lastModified: "2026-11-27",
+      changeFrequency: "monthly",
+      priority: 0.6,
+    },
+    {
+      url: `${site.url}/privacy`,
+      lastModified: "2026-11-27",
+      changeFrequency: "monthly",
+      priority: 0.6,
+    },
     ...guides.map((guide) => ({
       url: `${site.url}${guide.href}`,
-      lastModified,
+      lastModified: guide.updated,
       changeFrequency: "monthly" as const,
       priority: 0.8,
     })),

@@ -35,6 +35,6 @@ Preconditions:
 
 - Every page’s WebSite JSON-LD includes a nested publisher Organization. A string search for `"@type":"Organization"` on `/` is the publisher inside WebSite, not the About script. Count scripts, which `snapshot` does in `*.txt` under `jsonld:`.
 - Header `About` and footer `About & editorial standards` are different names for `/about`. Prove the one the journey names.
-- The privacy date is `site.updated` (`2026-09-11`), not `site.contentUpdated` (`2026-09-26`). A sitemap `lastmod` of `2026-09-26` does not update this sentence.
+- The privacy date is `site.updated` (`2026-09-11`), not `site.contentUpdated` (`2026-09-26`). Sitemap `lastmod` for `/privacy` is that page's source date and does not change this sentence.
 - Do not follow `mailto:hello@filterfitguide.com`.
 - There is no account, cookie banner, or newsletter form. Do not report those as missing features to implement.
