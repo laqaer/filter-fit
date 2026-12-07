@@ -421,6 +421,29 @@ if (process.env.SMOKE_BASE_URL) {
     return response.text();
   }
   const sitemap = await readRoute("/sitemap.xml");
+  const lastmodByLoc = new Map();
+  for (const block of sitemap.matchAll(/<url>([\s\S]*?)<\/url>/g)) {
+    const loc = block[1].match(/<loc>([^<]+)<\/loc>/)?.[1];
+    const mod = block[1].match(/<lastmod>([^<]+)<\/lastmod>/)?.[1];
+    assert.ok(loc && mod, "sitemap url is missing loc or lastmod");
+    lastmodByLoc.set(loc, mod);
+  }
+  assert.equal(lastmodByLoc.size, 29, `sitemap url count ${lastmodByLoc.size}`);
+  assert.ok(new Set(lastmodByLoc.values()).size > 1, "every sitemap lastmod is the same constant");
+  const expectedLastmod = {
+    "https://filterfitguide.com": "2026-12-06",
+    "https://filterfitguide.com/change-furnace-filter-before-the-holidays": "2026-12-06",
+    "https://filterfitguide.com/17.25x23.25x4-furnace-filters": "2026-11-27",
+    "https://filterfitguide.com/11.25x11.25x4-furnace-filters": "2026-11-27",
+    "https://filterfitguide.com/11.5x11.5x1-furnace-filters": "2026-11-26",
+    "https://filterfitguide.com/13.25x13.25x4-furnace-filters": "2026-11-26",
+    "https://filterfitguide.com/8x20x4-furnace-filters": "2026-11-26",
+  };
+  for (const [loc, day] of Object.entries(expectedLastmod)) {
+    const actual = lastmodByLoc.get(loc);
+    assert.ok(actual?.startsWith(day), `${loc} lastmod ${actual} does not start with ${day}`);
+  }
+  assert.equal(sitemap.includes("2026-09-26"), false, "sitemap still stamps 2026-09-26");
 
   async function assertSizeSmoke(path, faceKey) {
     const html = await readRoute(path);
