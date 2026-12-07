@@ -33,7 +33,7 @@ const guidesCompiled = ts.transpileModule(guidesSource, {
 const guidesSandbox = { exports: {} };
 vm.runInNewContext(guidesCompiled.outputText, guidesSandbox, { timeout: 1000 });
 const { guides } = guidesSandbox.exports;
-for (const href of [face14, face20x30, face24x24, face24x30, "/12x24x1-furnace-filters", guide, ...Object.values(cabinetGuides)]) {
+for (const href of [face14, face20x30, face24x24, face24x30, "/12x24x1-furnace-filters", "/change-furnace-filter-before-the-holidays", guide, ...Object.values(cabinetGuides)]) {
   assert.ok(guides.some((item) => item.href === href), `guides registry must include ${href}`);
 }
 
@@ -92,6 +92,7 @@ const lengthPages = [
   ...Object.keys(gapPages),
   "/16x20x4-furnace-filters",
   "/16x25x4-furnace-filters",
+  "/change-furnace-filter-before-the-holidays",
 ];
 for (const href of lengthPages) {
   assert.ok(guides.some((item) => item.href === href), `guides registry must include ${href}`);

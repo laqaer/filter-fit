@@ -207,6 +207,14 @@ export const guides: Guide[] = [
     description:
       "How often to change a 1-inch or 4-inch furnace filter. Pets, dust, and the signs to change early: weak airflow and a loaded face.",
   },
+  {
+    href: "/change-furnace-filter-before-the-holidays",
+    title: "Change your furnace filter before the holidays",
+    kicker: "Before guests",
+    dek: "Change a 1-inch filter the week before guests, or now if the heat has been running hard. Light, gray pleats, pets, and months by depth.",
+    description:
+      "Change a 1-inch furnace filter the week before holiday guests, or now if heating run-time is high. Hold it to a light and check gray, clogged pleats.",
+  },
 ];
 
 export function guideByHref(href: string): Guide | undefined {

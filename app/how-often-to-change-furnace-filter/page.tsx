@@ -228,6 +228,14 @@ export default function HowOftenToChangePage() {
           the blower’s static-pressure limit. It does mean you should look at the face sooner. If
           the pad is gray at 30 days, the interval is 30 days.
         </p>
+        <p>
+          Guests and longer heating hours load the pad the same way pets and dust do. The
+          week-before checks are in{" "}
+          <Link href="/change-furnace-filter-before-the-holidays">
+            Change your furnace filter before the holidays
+          </Link>
+          .
+        </p>
 
         <h2>Change it early when airflow drops or the face is loaded</h2>
         <ul>
