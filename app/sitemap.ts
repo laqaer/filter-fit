@@ -31,6 +31,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly",
       priority: 0.6,
     },
+    ...["/aprilaire-filter-lookup", "/levoit-replacement-filters"].map(path => ({
+      url: site.url + path, lastModified: "2026-12-12", changeFrequency: "monthly" as const, priority: 0.8,
+    })),
     ...guides.map((guide) => ({
       url: `${site.url}${guide.href}`,
       lastModified: guide.updated,

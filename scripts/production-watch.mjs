@@ -50,6 +50,8 @@ for (const path of paths) {
     queries.add(url.searchParams.get("k"));
     links++;
   }
+  if (path === "/aprilaire-filter-lookup") assert.equal(queries.size, 10, path);
+  if (path === "/levoit-replacement-filters") assert.equal(queries.size, 12, path);
   if (sizes.includes(path)) {
     const size = path.slice(1, -"-furnace-filters".length);
     assert.ok(html.includes("Compare two actual sizes"), path);

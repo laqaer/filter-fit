@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { Logo } from "@/components/logo";
-import { guides } from "@/lib/guides";
 
 export function SiteHeader() {
   return (
@@ -8,13 +7,11 @@ export function SiteHeader() {
       <div className="ff-wrap ff-header-bar">
         <Logo />
         <nav aria-label="Primary" className="ff-nav">
-          <Link href="/#picker">Picker</Link>
-          {guides.slice(0, 3).map((guide) => (
-            <Link key={guide.href} href={guide.href}>
-              {guide.kicker}
-            </Link>
-          ))}
-          <Link href="/about">About</Link>
+          <Link href="/#sizes">Sizes</Link>
+          <Link href="/furnace-filter-size-depth-chart#compare">Fit check</Link>
+          <Link href="/#picker">MERV picker</Link>
+          <Link href="/aprilaire-filter-lookup">AprilAire</Link>
+          <Link href="/levoit-replacement-filters">Levoit</Link>
         </nav>
       </div>
     </header>

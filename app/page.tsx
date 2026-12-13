@@ -1,3 +1,4 @@
+import { FilterDiagram } from "@/components/filter-diagram";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { DecisionTree } from "@/components/decision-tree";
@@ -5,7 +6,7 @@ import { sizeChart } from "@/lib/filters";
 import { guides } from "@/lib/guides";
 
 export const metadata: Metadata = {
-  title: "Furnace filter size chart and MERV comparison | FilterFit",
+  title: "Furnace filter size chart and MERV comparison",
   description: "Find your furnace filter size, compare actual dimensions, and check MERV 8, 11 and 13 options for a replacement that matches your existing filter.",
   alternates: { canonical: "/" },
 };
@@ -54,13 +55,26 @@ const notes = [
 export default function HomePage() {
   return (
     <div>
-      <section className="ff-wrap ff-hero">
-        <p className="ff-kicker">Furnace filter size chart</p>
-        <h1 className="ff-display">Find the size on your filter</h1>
-        <p className="ff-lede">
-          Match all three numbers on the frame. The last one is depth.
-          Open a size to check actual measurements and compare MERV 8, 11 and 13.
-        </p>
+      <section className="ff-intro">
+        <div className="ff-wrap ff-cover">
+          <div>
+            <p className="ff-kicker">Furnace filter size chart</p>
+            <h1 className="ff-display">Find your replacement filter</h1>
+            <p className="ff-lede">Start with the three numbers on the frame. Compare the actual dimensions before ordering, even if the label matches.</p>
+            <div className="ff-choices">
+              <a href="#sizes">Browse 20 sizes ↓</a>
+              <Link href="/furnace-filter-size-depth-chart#compare">Check the fit →</Link>
+            </div>
+          </div>
+          <FilterDiagram />
+        </div>
+      </section>
+      <section className="ff-wrap ff-hero" id="sizes" aria-label="Filter directory">
+        <div className="ff-models">
+          <h2>Have a model number?</h2>
+          <Link href="/aprilaire-filter-lookup">AprilAire cabinet filters →</Link>
+          <Link href="/levoit-replacement-filters">Levoit purifier filters →</Link>
+        </div>
         <div className="ff-directory">
           {[1, 4].map(depth => (
             <section key={depth}>
@@ -76,8 +90,7 @@ export default function HomePage() {
           ))}
         </div>
         <p className="mt-5">
-          <Link className="ff-text-link" href="/furnace-filter-size-depth-chart">Compare two actual sizes</Link>
-          {" · "}<a className="ff-text-link" href="#picker">Other depths and MERV ratings</a>
+          <a className="ff-text-link" href="#picker">Other depths and MERV ratings</a>
         </p>
       </section>
 
