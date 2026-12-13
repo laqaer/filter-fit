@@ -291,7 +291,29 @@ assert.doesNotMatch(row20x30x4.typicalActual, /29½/);
 const guide20x30x4 = guides.find((item) => item.href === "/20x30x4-furnace-filters");
 assert.match(guide20x30x4.title, /furnace and air filters/);
 assert.match(guide20x30x4.description, /same pad/);
-assert.match(chartPage, /"20×30×4": "\/20x30x4-furnace-filters"/);
+for (const { nominal } of sizeChart) {
+  const href = `/${nominal.replaceAll("×", "x")}-furnace-filters`;
+  assert.ok(guides.some(g => g.href === href), `size chart must link a guide for ${nominal}`);
+  assert.ok(existsSync(`app${href}/page.tsx`));
+}
+
+const measurements = ts.transpileModule(readFileSync("lib/measurements.ts", "utf8"), {
+  compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2020 },
+});
+const measurementSandbox = { exports: {} };
+vm.runInNewContext(measurements.outputText, measurementSandbox, { timeout: 1000 });
+const { dimensions, compareDimensions } = measurementSandbox.exports;
+const reference = dimensions("19½ × 24½ × 3⅝");
+assert.deepEqual([...reference], [19.5, 24.5, 3.625]);
+for (const same of ['19.5" X 24.5" X 3.625"', '19 1/2 x 24-1/2 x 3 5/8', '19.5 x 24.5 x 3.625 in']) {
+  assert.equal(compareDimensions(reference, dimensions(same)).length, 0);
+}
+for (const invalid of ["", "19x24", "0x1x1", "19x-3x4", "1/0x24x3", "20x25x4x4", "1.2.3x4x5", "20x20x1/1"]) {
+  assert.equal(dimensions(invalid), null, invalid);
+}
+assert.deepEqual([...compareDimensions(reference, dimensions("19.5x24.5x3.63"))], ["depth"]);
+assert.deepEqual([...compareDimensions(reference, dimensions("24.5x19.5x4"))], ["width", "height", "depth"]);
+
 const oneInch20x30 = recommend("20x30", 1, 11);
 assert.ok(oneInch20x30.related.includes("/20x30x1-furnace-filters"));
 assert.equal(oneInch20x30.related.includes("/20x30x4-furnace-filters"), false);
@@ -431,13 +453,13 @@ if (process.env.SMOKE_BASE_URL) {
   assert.equal(lastmodByLoc.size, 29, `sitemap url count ${lastmodByLoc.size}`);
   assert.ok(new Set(lastmodByLoc.values()).size > 1, "every sitemap lastmod is the same constant");
   const expectedLastmod = {
-    "https://filterfitguide.com": "2026-12-06",
+    "https://filterfitguide.com": "2026-12-12",
     "https://filterfitguide.com/change-furnace-filter-before-the-holidays": "2026-12-06",
-    "https://filterfitguide.com/17.25x23.25x4-furnace-filters": "2026-11-27",
-    "https://filterfitguide.com/11.25x11.25x4-furnace-filters": "2026-11-27",
-    "https://filterfitguide.com/11.5x11.5x1-furnace-filters": "2026-11-26",
-    "https://filterfitguide.com/13.25x13.25x4-furnace-filters": "2026-11-26",
-    "https://filterfitguide.com/8x20x4-furnace-filters": "2026-11-26",
+    "https://filterfitguide.com/17.25x23.25x4-furnace-filters": "2026-12-12",
+    "https://filterfitguide.com/11.25x11.25x4-furnace-filters": "2026-12-12",
+    "https://filterfitguide.com/11.5x11.5x1-furnace-filters": "2026-12-12",
+    "https://filterfitguide.com/13.25x13.25x4-furnace-filters": "2026-12-12",
+    "https://filterfitguide.com/8x20x4-furnace-filters": "2026-12-12",
   };
   for (const [loc, day] of Object.entries(expectedLastmod)) {
     const actual = lastmodByLoc.get(loc);
@@ -451,6 +473,8 @@ if (process.env.SMOKE_BASE_URL) {
     assert.ok(html.includes(`href="${canonical}"`), `${path}: canonical URL missing`);
     assert.ok(sitemap.includes(`<loc>${canonical}</loc>`), `${path}: missing from sitemap`);
     assert.match(html.replace(/\s+/g, " "), /As an Amazon Associate I earn from qualifying purchases/);
+    assert.ok(html.includes("Compare two actual sizes"), path);
+    assert.ok(html.indexOf("As an Amazon Associate") < html.indexOf("https://www.amazon.com/s?"), path);
     const links = Array.from(html.matchAll(/<a\b[^>]*\bhref="([^"]+)"/g),
       (match) => new URL(match[1].replaceAll("&amp;", "&"), base));
     const searches = links.filter((url) =>
@@ -464,16 +488,13 @@ if (process.env.SMOKE_BASE_URL) {
     }
   }
 
-  await assertSizeSmoke(guide, "16x25x4");
-  for (const [href, spec] of Object.entries(gapPages)) {
-    await assertSizeSmoke(href, spec.face);
-  }
-  await assertSizeSmoke(face14, "14x20x1");
-  await assertSizeSmoke(face20x30, "20x30x1");
-  await assertSizeSmoke(face24x24, "24x24x1");
-  await assertSizeSmoke(face24x30, "24x30x1");
-  for (const [cabinetFace, cabinetHref] of Object.entries(cabinetGuides)) {
-    await assertSizeSmoke(cabinetHref, `${cabinetFace}x4`);
+  const home = await readRoute("/");
+  const chart = await readRoute("/furnace-filter-size-depth-chart");
+  for (const { nominal } of sizeChart) {
+    const face = nominal.replaceAll("×", "x");
+    const path = `/${face}-furnace-filters`;
+    for (const page of [home, chart]) assert.ok(page.includes(`href="${path}"`), path);
+    await assertSizeSmoke(path, face);
   }
   console.log("PASS: local HTTP, canonical, sitemap, disclosure, and three affiliate searches");
 }

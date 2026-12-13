@@ -7,16 +7,6 @@ assert.ok(
   `refusing to watch ${base.hostname}`,
 );
 
-const pages = [
-  ["/", "FilterFit"],
-  ["/16x25x1-furnace-filters", "16x25x1"],
-  ["/20x25x1-furnace-filters", "20x25x1"],
-  ["/16x25x4-furnace-filters", "16x25x4"],
-  ["/20x25x4-furnace-filters", "20x25x4"],
-  ["/16x20x4-furnace-filters", "16x20x4"],
-  ["/20x20x4-furnace-filters", "20x20x4"],
-];
-
 async function read(path) {
   const response = await fetch(new URL(path, base), {
     redirect: "error",
@@ -28,20 +18,45 @@ async function read(path) {
 }
 
 const sitemap = await read("/sitemap.xml");
-for (const [path, marker] of pages) {
-  const html = await read(path);
-  assert.ok(html.includes(marker), `${path} missing marker ${marker}`);
-  if (path === "/") {
-    assert.match(html, /As an Amazon Associate I earn from qualifying purchases/);
-    assert.match(html, /tag=laqaer-20/);
-    continue;
-  }
-  const canonical = `https://filterfitguide.com${path}`;
-  assert.ok(html.includes(`href="${canonical}"`), `${path} canonical missing`);
-  assert.ok(sitemap.includes(`<loc>${canonical}</loc>`), `${path} missing from sitemap`);
-  assert.match(html, /As an Amazon Associate I earn from qualifying purchases/);
-  assert.match(html, /tag=laqaer-20/);
-  assert.match(html, new RegExp(`k=${marker}\\+merv\\+11\\+furnace\\+filter`));
-}
+const origin = "https://filterfitguide.com";
+const paths = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(([, loc]) => {
+  const url = new URL(loc);
+  assert.equal(url.origin, origin);
+  assert.match(url.pathname, /^\/[a-z0-9.-]*$/);
+  return url.pathname;
+});
+const sizes = paths.filter(path => path.endsWith("-furnace-filters"));
+assert.ok(new Set(sizes).size >= 20, "size guides missing from sitemap");
+assert.ok(paths.includes("/"), "homepage missing from sitemap");
 
-console.log(`PASS: production watch ${base.origin} (${pages.length} pages)`);
+let links = 0;
+for (const path of paths) {
+  const html = await read(path);
+  const canonical = path === "/" ? origin : origin + path;
+  assert.ok(html.includes(`rel="canonical" href="${canonical}"`) ||
+    (path === "/" && html.includes(`rel="canonical" href="${origin}/"`)), `${path} canonical missing`);
+  if (path === "/about" || path === "/privacy") continue;
+  const searches = [...html.matchAll(/<a\b([^>]*?)href="(https:\/\/www\.amazon\.com\/[^"]+)"([^>]*)>/g)];
+  assert.ok(searches.length, `${path}: Amazon links missing`);
+  const disclosure = html.indexOf("As an Amazon Associate I earn from qualifying purchases");
+  assert.ok(disclosure >= 0 && disclosure < searches[0].index, `${path}: disclosure not before links`);
+  const queries = new Set();
+  for (const [, before, href, after] of searches) {
+    const url = new URL(href.replaceAll("&amp;", "&"));
+    assert.equal(url.pathname, "/s", path);
+    assert.deepEqual(url.searchParams.getAll("tag"), ["laqaer-20"], path);
+    assert.match(before + after, /rel="[^"]*\bsponsored\b/, path);
+    assert.ok(url.searchParams.get("k")?.trim(), path);
+    queries.add(url.searchParams.get("k"));
+    links++;
+  }
+  if (sizes.includes(path)) {
+    const size = path.slice(1, -"-furnace-filters".length);
+    assert.ok(html.includes("Compare two actual sizes"), path);
+    assert.equal(searches.length, 3, path);
+    for (const merv of [8, 11, 13]) {
+      assert.ok(queries.has(`${size} merv ${merv} furnace filter`), `${path}: MERV ${merv}`);
+    }
+  }
+}
+console.log(`PASS: ${base.origin} (${paths.length} pages, ${sizes.length} sizes, ${links} Amazon links)`);

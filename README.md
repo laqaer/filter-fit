@@ -86,3 +86,13 @@ Affiliate disclosure and the HVAC airflow caveat appear in the footer on every p
 - Do not invent SKU pressure-drop numbers. Point at data sheets and the furnace manual.
 - Depth and loading change the product. A dirty MERV 11 is not the pad on the carton.
 - This is not HVAC or medical advice. Hire a licensed technician when static, icing, or limit trips show up.
+
+## Replacement checks
+
+The home directory and the depth chart use the same 20 nominal sizes. Each
+size page compares two sets of actual dimensions locally (no upload), and
+offers three tagged searches. Run `node scripts/test-size-guide.mjs`, then
+`npm run build` and `npm run typecheck`. With `node scripts/serve-export.mjs`
+running, use `SMOKE_BASE_URL=http://127.0.0.1:3100 node scripts/test-size-guide.mjs`
+and `WATCH_BASE_URL=http://127.0.0.1:3100 node scripts/production-watch.mjs`.
+Without the override, the existing daily watch checks live sitemap pages.

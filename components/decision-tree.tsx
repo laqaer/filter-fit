@@ -34,11 +34,10 @@ export function DecisionTree() {
   return (
     <div>
       <div className="ff-panel-head">
-        <p className="ff-kicker">Decision tree</p>
-        <h2 className="ff-panel-title">Size → depth → MERV → brands</h2>
+        <p className="ff-kicker">Filter selector</p>
+        <h2 className="ff-panel-title">Compare filters by size and MERV</h2>
         <p className="ff-panel-copy mt-2 max-w-2xl">
-          Start with the rack you already have. Raising MERV without checking depth is how 1-inch
-          filters choke blowers.
+          Choose the face size and depth printed on your filter. Before changing MERV, check your equipment manual.
         </p>
       </div>
 
@@ -131,6 +130,12 @@ export function DecisionTree() {
         <p className="ff-result-body">{result.body}</p>
         {result.caution ? <p className="ff-caution">{result.caution}</p> : null}
 
+        <p className="ff-associate mt-2 max-w-3xl text-sm leading-6 text-ink-soft">
+          Affiliate link. As an Amazon Associate I earn from qualifying purchases, at no extra
+          cost to you. This opens an Amazon search for that nominal size, depth, and MERV. It is
+          not a test and not a ranking.
+        </p>
+
         <a
           className="ff-buy"
           href={amazonSearchUrl(
@@ -141,11 +146,6 @@ export function DecisionTree() {
         >
           Shop MERV {merv} {face?.label ?? faceId}×{depth} filters on Amazon
         </a>
-        <p className="ff-associate mt-2 max-w-3xl text-sm leading-6 text-ink-soft">
-          Affiliate link. As an Amazon Associate I earn from qualifying purchases, at no extra
-          cost to you. This opens an Amazon search for that nominal size, depth, and MERV. It is
-          not a test and not a ranking.
-        </p>
 
         <div className="ff-related-links">
           {result.related.map((href) => {

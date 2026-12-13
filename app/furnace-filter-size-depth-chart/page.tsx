@@ -10,19 +10,6 @@ import { sizeChart } from "@/lib/filters";
 import { openGraphImage } from "@/lib/metadata";
 import { articleJsonLd, faqPageJsonLd, type FaqEntry } from "@/lib/schema";
 
-const chartGuideHref: Record<string, string> = {
-  "8×20×4": "/8x20x4-furnace-filters",
-  "11.25×11.25×4": "/11.25x11.25x4-furnace-filters",
-  "11.5×11.5×1": "/11.5x11.5x1-furnace-filters",
-  "13.25×13.25×4": "/13.25x13.25x4-furnace-filters",
-  "17.25×23.25×4": "/17.25x23.25x4-furnace-filters",
-  "16×20×4": "/16x20x4-furnace-filters",
-  "16×25×4": "/16x25x4-furnace-filters",
-  "20×20×4": "/20x20x4-furnace-filters",
-  "20×25×4": "/20x25x4-furnace-filters",
-  "20×30×4": "/20x30x4-furnace-filters",
-};
-
 const title = "Furnace filter size and depth chart";
 const description =
   "Nominal vs actual furnace filter sizes and 1 / 2 / 4 / 5-inch slot depths. How to measure the rack before you order.";
@@ -75,6 +62,7 @@ export default function SizeChartPage() {
           headline: title,
           description,
           path: "/furnace-filter-size-depth-chart",
+          dateModified: "2026-12-12",
         })}
       />
       <JsonLd data={faqPageJsonLd(faq)} />
@@ -154,24 +142,14 @@ export default function SizeChartPage() {
           <tbody>
             {sizeChart.map((row) => (
               <tr key={row.nominal}>
-                <td className="font-semibold text-ink">{row.nominal}</td>
+                <td className="font-semibold text-ink">
+                  <Link className="ff-text-link" href={`/${row.nominal.replaceAll("×", "x")}-furnace-filters`}>
+                    {row.nominal}
+                  </Link>
+                </td>
                 <td>{row.typicalActual}</td>
                 <td>{row.commonDepths}</td>
-                <td>
-                  {row.notes}
-                  {chartGuideHref[row.nominal] ? (
-                    <>
-                      {" "}
-                      <Link
-                        className="ff-text-link"
-                        href={chartGuideHref[row.nominal]}
-                      >
-                        {row.nominal} comparison
-                      </Link>
-                      .
-                    </>
-                  ) : null}
-                </td>
+                <td>{row.notes}</td>
               </tr>
             ))}
           </tbody>

@@ -726,3 +726,77 @@ button:focus-visible {
     transition: none;
   }
 }
+
+.ff-directory {
+  display: grid;
+  gap: 1.25rem 2rem;
+  margin-top: 1.75rem;
+}
+.ff-directory h2 {
+  border-top: 1px solid var(--color-rule);
+  padding: 1rem 0 0.65rem;
+  font: 500 1.4rem/1.25 var(--font-serif);
+}
+.ff-directory ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+.ff-directory a {
+  display: block;
+  padding: 0.65rem 0.8rem;
+  color: var(--color-copper-dark);
+  background: var(--color-card);
+  border: 1px solid var(--color-rule);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.ff-directory a:hover {
+  background: var(--color-air-soft);
+  border-color: var(--color-copper);
+}
+.ff-replacement {
+  padding: clamp(1rem, 3vw, 1.5rem);
+  background: var(--color-card);
+  border-block: 1px solid var(--color-rule);
+}
+.ff-check {
+  margin-top: 0.85rem;
+  border-block: 1px solid var(--color-rule);
+  padding-block: 0.65rem;
+}
+.ff-check summary, .ff-check label {
+  font-weight: 600;
+  color: var(--color-copper-dark);
+}
+.ff-check summary { cursor: pointer; }
+.ff-check input {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  margin-top: 0.25rem;
+  padding: 0.6rem;
+  background: white;
+  color: var(--color-ink);
+  border: 1px solid var(--color-ink-soft);
+  font-size: 1rem;
+  font-weight: 400;
+}
+.ff-searches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.65rem;
+}
+.ff-searches li { flex: 1 1 auto; }
+.ff-searches .ff-buy {
+  width: 100%;
+  justify-content: center;
+  gap: 0.35rem;
+  padding-inline: 0.5rem;
+  margin-top: 0;
+  white-space: nowrap;
+}
+@media (min-width: 800px) {
+  .ff-directory { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

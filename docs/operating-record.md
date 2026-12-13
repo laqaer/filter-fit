@@ -119,3 +119,19 @@ Detailed evidence, collection procedure and the conditional stop/pivot decision 
 1. Obtain authenticated Search Console evidence for the three exact canonical URLs: indexed verdict, Google-selected canonical, last crawl, sitemap status, and impressions/clicks/CTR/position since 2026-09-26 through the latest complete reporting date. Preserve the report's dates and filters. Search clicks are not unique visitors. Record missing access as unknown.
 2. Keep new discretionary spend at **$0**, hold further size-page expansion, and retain the existing production watch. Make only a scoped repair if evidence demonstrates a technical problem. If traffic is established but affiliate clicks remain absent, prioritize one existing page's fit-selection and shopping path over additional sizes.
 3. On **2026-11-10**, combine a fresh Associates read with Google evidence. If affiliate activity remains absent **and Google confirms the new URLs are not indexed**, apply the established stop/pivot rule: stop adding sizes and change the offer or the page that earns the click. If indexed but unseen, address search demand/visibility; if visited but not earning affiliate clicks, investigate the offer/CTA and attribution. If reports are still inaccessible, record “commercially unvalidated; measurement incomplete,” keep expansion stopped, and do not substitute missing access for a failed-indexing result or automatically extend the experiment.
+
+## FF-EXP-001 follow-up, 2026-12-12
+
+Commercially unvalidated. The owner’s October report is historical, not a current
+balance. The current Associates report requires a signed-in session. Search
+Console now reports all three target cabinet pages as indexed (20×25×4,
+16×20×4, 20×20×4). This is a December observation, not evidence of what Google
+had indexed on the original deadline.
+
+Pivot to improving existing pages. The home size chart and the depth guide
+link to the 20 existing size guides. The fit check compares the actual label
+and listing locally, without storing dimensions or assuming cabinet approval.
+The daily watch reads the sitemap and checks the disclosed searches on each
+commercial route. It never follows a retailer link. No new sizes or paid traffic.
+Measure search clicks, then Associates clicks, qualifying orders and shipped
+commission separately. A shared tracking ID alone cannot isolate this site.

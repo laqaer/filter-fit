@@ -9,11 +9,10 @@ import { RelatedGuides } from "@/components/related-guides";
 import { brandClasses, mervRows } from "@/lib/filters";
 import { openGraphImage } from "@/lib/metadata";
 import { articleJsonLd, faqPageJsonLd, type FaqEntry } from "@/lib/schema";
-import { site } from "@/lib/site";
 
-const title = "20×20×4 furnace filters: MERV 8 vs 11 vs 13";
+const title = "20×20×4 furnace filters: actual size and MERV";
 const description =
-  "Compare 20x20x4 furnace filters at MERV 8, 11, and 13. Actual depth is not one number. Brand classes, no fake scores.";
+  "Compare actual dimensions for 20x20x4 furnace filters, check your replacement against the old frame and search by MERV 8, 11 or 13.";
 
 const faq: readonly FaqEntry[] = [
   {
@@ -67,15 +66,17 @@ export default function Size20x20x4Page() {
           headline: title,
           description,
           path: "/20x20x4-furnace-filters",
-          dateModified: site.contentUpdated,
+          dateModified: "2026-12-12",
         })}
       />
       <JsonLd data={faqPageJsonLd(faq)} />
       <GuideHero
         kicker="Media cabinet"
-        title="20×20×4 furnace filters, compared without trusting one depth"
-        dek="A square media cabinet. MERV 8, 11, and 13 — rotating the pad does not fix a wrong depth, and one retailer’s own page does not agree with itself."
+        title="20×20×4 furnace filters: actual size and MERV"
+        dek="The label is nominal. Compare the actual width, height and depth before changing brands."
       />
+
+      <AmazonShopExamples face="20x20x4" />
 
       <div className="prose-fit mt-10">
         <p>
@@ -137,8 +138,6 @@ export default function Size20x20x4Page() {
           </tbody>
         </table>
       </div>
-
-      <AmazonShopExamples face="20x20x4" />
 
       <div className="prose-fit mt-10">
         <h2>Brand classes, not a leaderboard</h2>

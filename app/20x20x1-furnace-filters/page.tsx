@@ -10,9 +10,9 @@ import { brandClasses, mervRows } from "@/lib/filters";
 import { openGraphImage } from "@/lib/metadata";
 import { articleJsonLd, faqPageJsonLd, type FaqEntry } from "@/lib/schema";
 
-const title = "20×20×1 furnace filters: MERV 8 vs 11 vs 13";
+const title = "20×20×1 furnace filters: actual size and MERV";
 const description =
-  "Compare 20x20x1 furnace filters at MERV 8, 11, and 13. Filtrete-, Aerostar-, and Filterbuy-style brand classes — no fake review scores.";
+  "Compare actual dimensions for 20x20x1 furnace filters, check your replacement against the old frame and search by MERV 8, 11 or 13.";
 
 const faq: readonly FaqEntry[] = [
   {
@@ -88,14 +88,17 @@ export default function Size20x20Page() {
           headline: title,
           description,
           path: "/20x20x1-furnace-filters",
+          dateModified: "2026-12-12",
         })}
       />
       <JsonLd data={faqPageJsonLd(faq)} />
       <GuideHero
         kicker="20×20 face"
-        title="20×20×1 furnace filters, compared without fake scores"
-        dek="A nominal 20×20×1 is usually about 19½ × 19½ × ¾ inches. Most homes with a healthy return should buy MERV 11."
+        title="20×20×1 furnace filters: actual size and MERV"
+        dek="The label is nominal. Compare the actual width, height and depth before changing brands."
       />
+
+      <AmazonShopExamples face="20x20x1" />
 
       <div className="prose-fit mt-10">
         <p>
@@ -162,8 +165,6 @@ export default function Size20x20Page() {
           </tbody>
         </table>
       </div>
-
-      <AmazonShopExamples face="20x20x1" />
 
       <div className="prose-fit mt-10">
         <p>

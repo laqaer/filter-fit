@@ -70,6 +70,7 @@ export default function Size12x24Page() {
           headline: title,
           description,
           path: "/12x24x1-furnace-filters",
+          dateModified: "2026-12-12",
         })}
       />
       <JsonLd data={faqPageJsonLd(faq)} />
