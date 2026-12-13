@@ -135,3 +135,9 @@ The daily watch reads the sitemap and checks the disclosed searches on each
 commercial route. It never follows a retailer link. No new sizes or paid traffic.
 Measure search clicks, then Associates clicks, qualifying orders and shipped
 commission separately. A shared tracking ID alone cannot isolate this site.
+
+## Model lookup expansion, 2026-12-13
+
+Three guides, not individual SKU pages: 13 RIDGID parts, 14 everydrop pack codes and 14 Miele kits. Each row links to a manufacturer record and an explicit Amazon search, not an assumed listing. Data lives in lib/household.ts. Keep model-specific restrictions independent from generic tank or bag families. The lookup runs locally and does not transmit entered text. Verify the exact model and package before extending the data.
+
+At the pre-release Search Console inspection, the AprilAire and Levoit guides were discovered but not indexed. FilterFit had 61 impressions and 0 Google clicks in the final 28 days through December 10, before those releases. These numbers do not measure new-page performance. Follow index coverage, page clicks and then Associates orders separately. Current commission is unknown; no paid acquisition.

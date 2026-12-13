@@ -1,9 +1,9 @@
 export const site = {
   name: "FilterFit",
   legalName: "FilterFit",
-  tagline: "Match MERV to size and slot depth — without choking airflow.",
+  tagline: "Match a replacement by filter size, appliance model or part number.",
   description:
-    "Independent furnace-filter directory. Compare MERV 8, 11, and 13 by nominal size and slot depth. No fake review scores.",
+    "Compare furnace filter sizes and MERV ratings, or look up vacuum bags, water filters and purifier cartridges by model.",
   url: "https://filterfitguide.com",
   domain: "filterfitguide.com",
   email: "hello@filterfitguide.com",

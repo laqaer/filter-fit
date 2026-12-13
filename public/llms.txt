@@ -1,8 +1,8 @@
 # FilterFit
 
-> Independent guides to furnace filters by nominal size, slot depth, and MERV.
+> Independent replacement filter and vacuum bag guides by nominal size, slot depth, MERV or model.
 
-## Money guides
+## Furnace filter guides
 
 - [16×25×1 furnace filters](https://filterfitguide.com/16x25x1-furnace-filters): Nominal 16×25×1 is usually about 15½ × 24½ × ¾ inches, compared at MERV 8, 11, and 13.
 - [20×25×1 furnace filters](https://filterfitguide.com/20x25x1-furnace-filters): Nominal 20×25×1 is usually about 19½ × 24½ × ¾ inches, compared at MERV 8, 11, and 13.
@@ -18,3 +18,6 @@
 ## Model lookup
 - [AprilAire cabinet filters](https://filterfitguide.com/aprilaire-filter-lookup): Original part numbers and TriPure upgrade kits.
 - [Levoit purifier filters](https://filterfitguide.com/levoit-replacement-filters): Match the full air purifier model to a replacement.
+- [RIDGID wet/dry vac filters and bags](https://filterfitguide.com/ridgid-vacuum-filters-and-bags): Match a model or VF code and distinguish the two six-gallon bags.
+- [Everydrop refrigerator water filters](https://filterfitguide.com/everydrop-refrigerator-water-filters): Find the single and two-pack codes for the same cartridge.
+- [Miele vacuum bags and filter kits](https://filterfitguide.com/miele-vacuum-bags-and-filters): Match a model family and compare box contents.

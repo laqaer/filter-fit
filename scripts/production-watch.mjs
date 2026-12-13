@@ -29,6 +29,14 @@ const sizes = paths.filter(path => path.endsWith("-furnace-filters"));
 assert.ok(new Set(sizes).size >= 20, "size guides missing from sitemap");
 assert.ok(paths.includes("/"), "homepage missing from sitemap");
 
+const parts = new Map([
+  ["/aprilaire-filter-lookup", 10],
+  ["/levoit-replacement-filters", 12],
+  ["/ridgid-vacuum-filters-and-bags", 13],
+  ["/everydrop-refrigerator-water-filters", 14],
+  ["/miele-vacuum-bags-and-filters", 14],
+]);
+for (const route of parts.keys()) assert.ok(paths.includes(route), route + " missing from sitemap");
 let links = 0;
 for (const path of paths) {
   const html = await read(path);
@@ -50,8 +58,7 @@ for (const path of paths) {
     queries.add(url.searchParams.get("k"));
     links++;
   }
-  if (path === "/aprilaire-filter-lookup") assert.equal(queries.size, 10, path);
-  if (path === "/levoit-replacement-filters") assert.equal(queries.size, 12, path);
+  if (parts.has(path)) assert.equal(queries.size, parts.get(path), path);
   if (sizes.includes(path)) {
     const size = path.slice(1, -"-furnace-filters".length);
     assert.ok(html.includes("Compare two actual sizes"), path);

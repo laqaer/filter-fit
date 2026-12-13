@@ -1,3 +1,4 @@
+import { modelGuides } from "@/lib/model-guides";
 import Link from "next/link";
 import { Logo } from "@/components/logo";
 import { guides } from "@/lib/guides";
@@ -25,7 +26,13 @@ export function SiteFooter() {
           </ul>
         </div>
         <div>
-          <h2>Site</h2>
+          <h2>By model</h2>
+          <ul className="ff-footer-links">
+            {modelGuides.map(guide => (
+              <li key={guide.path}><Link href={guide.path}>{guide.name} · {guide.product}</Link></li>
+            ))}
+          </ul>
+          <h2 className="mt-8">Site</h2>
           <ul className="ff-footer-links">
             <li>
               <Link href="/about">About & editorial standards</Link>

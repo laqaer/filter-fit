@@ -10,8 +10,7 @@ export function SiteHeader() {
           <Link href="/#sizes">Sizes</Link>
           <Link href="/furnace-filter-size-depth-chart#compare">Fit check</Link>
           <Link href="/#picker">MERV picker</Link>
-          <Link href="/aprilaire-filter-lookup">AprilAire</Link>
-          <Link href="/levoit-replacement-filters">Levoit</Link>
+          <Link href="/#models">By model</Link>
         </nav>
       </div>
     </header>
