@@ -2,16 +2,11 @@
 
 import { useState } from "react";
 import { amazonLinkAttrs, amazonSearchUrl } from "@/lib/amazon";
-import type { Replacement } from "@/lib/catalog";
-
-const normalize = (text: string) => text.toLowerCase().replace(/[^a-z0-9]/g, "");
+import { matchingParts, type Replacement } from "@/lib/catalog";
 
 export function PartFinder({ items, example }: { items: Replacement[]; example: string }) {
   const [term, setTerm] = useState("");
-  const key = normalize(term);
-  const original = items.filter(item => item.option.startsWith(key + " →"));
-  const matches = original.length ? original : items.filter(item => !term.trim() || (key && [item.model, item.option, item.search]
-    .some(field => normalize(field).includes(key))));
+  const matches = matchingParts(items, term);
   return (
     <section className="ff-lookup" aria-label="Replacement filters">
       <div className="ff-find">

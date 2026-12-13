@@ -12,6 +12,21 @@ const compiled = ts.transpileModule(source, {
 const sandbox = { exports: {} };
 vm.runInNewContext(compiled.outputText, sandbox, { timeout: 1000 });
 const { faceSizes, depths, mervOptions, recommend, sizeChart } = sandbox.exports;
+const catalog = { exports: {} };
+vm.runInNewContext(ts.transpileModule(readFileSync("lib/catalog.ts", "utf8"), {
+  compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2020 },
+}).outputText, catalog, { timeout: 1000 });
+const { airCabinets, purifiers, matchingParts } = catalog.exports;
+for (const name of ["Core 300S", "Core 300S-P", "Levoit Core 300S-P", "300S"]) {
+  const selected = matchingParts(purifiers, name);
+  assert.equal(selected.length, 1);
+  assert.ok(selected[0].option.includes("two-pack"));
+}
+assert.equal(matchingParts(airCabinets, "1210").length, 2);
+assert.equal(matchingParts(airCabinets, "210").length, 1);
+assert.equal(matchingParts(airCabinets, "AprilAire 210")[0].id, "uk211");
+assert.equal(matchingParts(purifiers, "7000X").length, 0);
+
 const guide = "/16x25x4-furnace-filters";
 const face14 = "/14x20x1-furnace-filters";
 const face20x30 = "/20x30x1-furnace-filters";
