@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { FilterDiagram } from "@/components/filter-diagram";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -111,6 +112,7 @@ export default function HomePage() {
         </section>
 
         <section className="ff-section-head" aria-labelledby="comparison-chart">
+          <Image src="/pleated-pair.webp" alt="" width={600} height={568} unoptimized className="filter-pair" />
           <h2 id="comparison-chart" className="ff-section-title">
             Furnace filter comparison chart
           </h2>
