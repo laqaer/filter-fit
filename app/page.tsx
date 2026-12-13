@@ -76,7 +76,7 @@ export default function HomePage() {
           ))}
         </div>
         <p className="mt-5">
-          <Link className="ff-text-link" href="/furnace-filter-size-depth-chart">How to measure a filter</Link>
+          <Link className="ff-text-link" href="/furnace-filter-size-depth-chart">Compare two actual sizes</Link>
           {" · "}<a className="ff-text-link" href="#picker">Other depths and MERV ratings</a>
         </p>
       </section>

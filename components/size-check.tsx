@@ -3,14 +3,14 @@
 import { useState } from "react";
 import { compareDimensions, dimensions } from "@/lib/measurements";
 
-export function SizeCheck() {
+export function SizeCheck({ expanded = false }: { expanded?: boolean }) {
   const [current, setCurrent] = useState("");
   const [listing, setListing] = useState("");
   const original = dimensions(current);
   const candidate = dimensions(listing);
   const differences = original && candidate ? compareDimensions(original, candidate) : null;
   return (
-    <details className="ff-check">
+    <details className="ff-check" open={expanded}>
       <summary>Compare two actual sizes</summary>
       <p className="mt-1 text-sm">
         Enter width × height × depth in inches, in the same order. Use actual measurements,

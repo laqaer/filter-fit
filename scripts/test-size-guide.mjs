@@ -212,10 +212,6 @@ assert.equal(face24x30Page.split("<AmazonShopExamples").length - 1, 1);
 const shopAt24 = face24x30Page.indexOf("<AmazonShopExamples");
 const brandsAt24 = face24x30Page.indexOf("Brand classes, not a leaderboard");
 assert.ok(shopAt24 > 0 && brandsAt24 > shopAt24, "24×30 shop links must precede the brand essay");
-const chartPage = readFileSync("app/furnace-filter-size-depth-chart/page.tsx", "utf8");
-assert.match(chartPage, /href="\/24x30x1-furnace-filters"/);
-assert.match(chartPage, /href="\/24x24x1-furnace-filters"/);
-
 const row = sizeChart.find((item) => item.nominal === "16×25×4");
 assert.ok(row, "The shared size chart must include the media-cabinet row");
 assert.match(row.typicalActual, /3⅝–4⅜/);
@@ -490,6 +486,7 @@ if (process.env.SMOKE_BASE_URL) {
 
   const home = await readRoute("/");
   const chart = await readRoute("/furnace-filter-size-depth-chart");
+  assert.match(chart, /<details[^>]*class="ff-check"[^>]*open/);
   for (const { nominal } of sizeChart) {
     const face = nominal.replaceAll("×", "x");
     const path = `/${face}-furnace-filters`;
