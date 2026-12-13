@@ -7,7 +7,7 @@ import { site } from "@/lib/site";
 
 const title = "About the FilterFit directory";
 const description =
-  "FilterFit is an independent furnace-filter directory from Laqaer Products. Editorial standards and contact.";
+  "FilterFit is an independent filter and vacuum bag directory from Laqaer Products. Editorial standards and contact.";
 
 export const metadata: Metadata = {
   title,
@@ -68,8 +68,9 @@ export default function AboutPage() {
             limits filter type or external static, follow that.
           </li>
           <li>
-            <strong>No other-brand bleed.</strong> This property is FilterFit only — not a dumping
-            ground for unrelated Laqaer consumer sites.
+            <strong>Check the whole part number.</strong> The <Link href="/#models">model guides</Link> compare
+            manufacturer catalogs, not hands-on product tests. Retail searches may show other variants.
+            Match the code, model suffix and pack contents before ordering.
           </li>
         </ul>
 

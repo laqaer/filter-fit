@@ -51,6 +51,11 @@ npm run build
 | Path | Purpose |
 | --- | --- |
 | `/` | Decision-tree hub: size → depth → MERV → brand-class table; links every guide |
+| `/aprilaire-filter-lookup` | Cabinet and original part to upgrade kit |
+| `/levoit-replacement-filters` | Air purifier model and filter variant |
+| `/ridgid-vacuum-filters-and-bags` | Wet/dry vacuum model, cartridge and bag size |
+| `/everydrop-refrigerator-water-filters` | Cartridge and two-pack cross-reference |
+| `/miele-vacuum-bags-and-filters` | Model-specific bag and filter pack contents |
 | `/merv-11-vs-13-1-inch` | 1-inch MERV 11 vs 13; pressure drop and short-cycle risk |
 | `/16x25x1-furnace-filters` | Common size, MERV 8 / 11 / 13, Filtrete / Aerostar / Filterbuy-style classes (no fake scores) |
 | `/20x25x1-furnace-filters` | Second-most-common retail face, MERV 8 / 11 / 13, same brand classes (no fake scores) |

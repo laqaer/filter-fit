@@ -1,3 +1,4 @@
+import { modelGuides } from "@/lib/model-guides";
 import Image from "next/image";
 import { FilterDiagram } from "@/components/filter-diagram";
 import type { Metadata } from "next";
@@ -70,13 +71,21 @@ export default function HomePage() {
           <FilterDiagram />
         </div>
       </section>
-      <section className="ff-wrap ff-hero" id="sizes" aria-label="Filter directory">
-        <div className="ff-models">
-          <h2>Have a model number?</h2>
-          <Link href="/aprilaire-filter-lookup">AprilAire cabinet filters →</Link>
-          <Link href="/levoit-replacement-filters">Levoit purifier filters →</Link>
-        </div>
-        <div className="ff-directory">
+      <section className="ff-wrap ff-hero" aria-label="Filter directory">
+        <section id="models" className="ff-models" aria-labelledby="model-heading">
+          <h2 id="model-heading">Have a model number?</h2>
+          <ul>
+            {modelGuides.map(guide => (
+              <li key={guide.path}>
+                <Link href={guide.path}>
+                  <strong>{guide.name} <span aria-hidden="true">→</span></strong>
+                  {guide.product}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+        <div className="ff-directory" id="sizes">
           {[1, 4].map(depth => (
             <section key={depth}>
               <h2>{depth}-inch filters</h2>

@@ -32,6 +32,45 @@ assert.equal(matchingParts(airCabinets, "210").length, 1);
 assert.equal(matchingParts(airCabinets, "AprilAire 210")[0].id, "uk211");
 assert.equal(matchingParts(purifiers, "7000X").length, 0);
 
+const homeCatalog = { exports: {} };
+vm.runInNewContext(ts.transpileModule(readFileSync("lib/household.ts", "utf8"), {
+  compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2020 },
+}).outputText, homeCatalog, { timeout: 1000 });
+const { ridgid, everydrop, miele, findParts } = homeCatalog.exports;
+for (const [collection, count] of [[ridgid, 13], [everydrop, 14], [miele, 14]]) {
+  const { parts, choices } = collection;
+  assert.equal(parts.length, count);
+  assert.equal(new Set(parts.map(p => p.code)).size, count);
+  for (const part of parts) {
+    assert.ok(part.source.startsWith("https://") && part.search.includes(part.code));
+    assert.ok(part.fits.length && part.fits.every(name => choices.some(c => c.label === name)));
+    assert.ok(findParts(parts, "", "", part.code).includes(part));
+  }
+  for (const { label } of choices) assert.ok(findParts(parts, label, "", "").length);
+  assert.equal(findParts(parts, "", "", "not a part").length, 0);
+  assert.equal(findParts(parts, "", "", "---").length, 0);
+}
+const codes = (guide, model, type = "", code = "") =>
+  Array.from(findParts(guide.parts, model, type, code), p => p.code);
+assert.deepEqual(codes(ridgid, "HD0600", "Dry dust bag"), ["VF3501"]);
+assert.deepEqual(codes(ridgid, "WD0670", "Dry dust bag"), ["VF3503"]);
+assert.deepEqual(codes(ridgid, "WD0670", "HEPA filter"), []);
+assert.deepEqual(codes(ridgid, "11 gal", "Dry dust bag"), []);
+assert.deepEqual(codes(ridgid, "HD0600", "", "VF-3503"), []);
+assert.deepEqual(codes(ridgid, "WD4070", "", "vf-38 00"), ["VF3800"]);
+for (const { code, relatedCode } of everydrop.parts) {
+  const matches = codes(everydrop, "", "", code.toLowerCase());
+  assert.deepEqual(matches.sort(), [code, relatedCode].sort());
+}
+assert.deepEqual(codes(everydrop, "", "Two-pack", "EDR6D1"), ["EDR6V2P"]);
+assert.deepEqual(codes(everydrop, "Filter 4 · Green", "", "EDR1RXD1"), []);
+assert.deepEqual(codes(miele, "Classic C1"), ["12618920", "12901900"]);
+assert.deepEqual(codes(miele, "Compact C1"), ["12901920", "12911290"]);
+assert.deepEqual(codes(miele, "Complete C1"), ["12901920"]);
+assert.deepEqual(codes(miele, "Guard M1", "TU"), []);
+assert.equal(codes(miele, "Guard S1", "TU").length, 4);
+console.log("PASS: 41 part records, model exceptions, filters and paired cartridge codes");
+
 const guide = "/16x25x4-furnace-filters";
 const face14 = "/14x20x1-furnace-filters";
 const face20x30 = "/20x30x1-furnace-filters";
@@ -466,10 +505,10 @@ if (process.env.SMOKE_BASE_URL) {
     assert.ok(loc && mod, "sitemap url is missing loc or lastmod");
     lastmodByLoc.set(loc, mod);
   }
-  assert.equal(lastmodByLoc.size, 31, `sitemap url count ${lastmodByLoc.size}`);
+  assert.equal(lastmodByLoc.size, 34, `sitemap url count ${lastmodByLoc.size}`);
   assert.ok(new Set(lastmodByLoc.values()).size > 1, "every sitemap lastmod is the same constant");
   const expectedLastmod = {
-    "https://filterfitguide.com": "2026-12-12",
+    "https://filterfitguide.com": "2026-12-13",
     "https://filterfitguide.com/change-furnace-filter-before-the-holidays": "2026-12-06",
     "https://filterfitguide.com/17.25x23.25x4-furnace-filters": "2026-12-12",
     "https://filterfitguide.com/11.25x11.25x4-furnace-filters": "2026-12-12",
@@ -506,6 +545,9 @@ if (process.env.SMOKE_BASE_URL) {
 
   const home = await readRoute("/");
   for (const [path, count, sample] of [
+    [ridgid.path, 13, "VF3501"],
+    [everydrop.path, 14, "EDR6V2P"],
+    [miele.path, 14, "12901920"],
     ["/aprilaire-filter-lookup", 10, "UK213"],
     ["/levoit-replacement-filters", 12, "LV-H132"],
   ]) {
