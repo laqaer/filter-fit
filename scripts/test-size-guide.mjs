@@ -17,6 +17,11 @@ vm.runInNewContext(ts.transpileModule(readFileSync("lib/catalog.ts", "utf8"), {
   compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2020 },
 }).outputText, catalog, { timeout: 1000 });
 const { airCabinets, purifiers, matchingParts } = catalog.exports;
+assert.equal(matchingParts(purifiers, " Levoit! ").length, purifiers.length);
+assert.equal(matchingParts(airCabinets, "April Aire").length, airCabinets.length);
+assert.equal(matchingParts(airCabinets, "Levoit 210").length, 0);
+assert.equal(matchingParts(purifiers, "AprilAire").length, 0);
+assert.equal(matchingParts(purifiers, "...").length, 0);
 for (const name of ["Core 300S", "Core 300S-P", "Levoit Core 300S-P", "300S"]) {
   const selected = matchingParts(purifiers, name);
   assert.equal(selected.length, 1);

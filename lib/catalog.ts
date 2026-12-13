@@ -44,10 +44,14 @@ const normalize = (text: string) => text.toLowerCase().replace(/[^a-z0-9]/g, "")
 
 export function matchingParts(items: Replacement[], term: string) {
   if (!term.trim()) return items;
-  const key = normalize(term).replace(/^(levoit|aprilaire)/, "");
-  if (!key) return [];
-  const original = items.filter(item => item.option.startsWith(key + " →"));
+  const query = normalize(term);
+  if (!query) return [];
+  const brand = query.match(/^(levoit|aprilaire)/)?.[0];
+  const candidates = brand ? items.filter(item => normalize(item.search).startsWith(brand)) : items;
+  const key = brand ? query.slice(brand.length) : query;
+  if (!key) return candidates;
+  const original = candidates.filter(item => item.option.startsWith(key + " →"));
   if (original.length) return original;
-  return items.filter(item => [item.model, item.option, item.search]
+  return candidates.filter(item => [item.model, item.option, item.search]
     .some(field => normalize(field).includes(key)));
 }
