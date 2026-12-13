@@ -9,7 +9,6 @@ import { RelatedGuides } from "@/components/related-guides";
 import { brandClasses, mervRows } from "@/lib/filters";
 import { openGraphImage } from "@/lib/metadata";
 import { articleJsonLd, faqPageJsonLd, type FaqEntry } from "@/lib/schema";
-import { site } from "@/lib/site";
 
 const title = "20×30×4 furnace filters: MERV 8 vs 11 vs 13";
 const description =
@@ -67,7 +66,7 @@ export default function Size20x30x4Page() {
           headline: title,
           description,
           path: "/20x30x4-furnace-filters",
-          dateModified: site.contentUpdated,
+          dateModified: "2026-12-12",
         })}
       />
       <JsonLd data={faqPageJsonLd(faq)} />

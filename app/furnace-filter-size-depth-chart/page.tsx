@@ -2,36 +2,23 @@ import type { Metadata } from "next";
 import { Fragment } from "react";
 import Link from "next/link";
 import { AmazonGuideExamples } from "@/components/amazon-shop-examples";
-import { Callout } from "@/components/callout";
 import { GuideHero } from "@/components/guide-hero";
 import { JsonLd } from "@/components/json-ld";
 import { RelatedGuides } from "@/components/related-guides";
+import { SizeCheck } from "@/components/size-check";
 import { sizeChart } from "@/lib/filters";
 import { openGraphImage } from "@/lib/metadata";
 import { articleJsonLd, faqPageJsonLd, type FaqEntry } from "@/lib/schema";
 
-const chartGuideHref: Record<string, string> = {
-  "8×20×4": "/8x20x4-furnace-filters",
-  "11.25×11.25×4": "/11.25x11.25x4-furnace-filters",
-  "11.5×11.5×1": "/11.5x11.5x1-furnace-filters",
-  "13.25×13.25×4": "/13.25x13.25x4-furnace-filters",
-  "17.25×23.25×4": "/17.25x23.25x4-furnace-filters",
-  "16×20×4": "/16x20x4-furnace-filters",
-  "16×25×4": "/16x25x4-furnace-filters",
-  "20×20×4": "/20x20x4-furnace-filters",
-  "20×25×4": "/20x25x4-furnace-filters",
-  "20×30×4": "/20x30x4-furnace-filters",
-};
-
-const title = "Furnace filter size and depth chart";
+const title = "Furnace filter size chart and actual size checker";
 const description =
-  "Nominal vs actual furnace filter sizes and 1 / 2 / 4 / 5-inch slot depths. How to measure the rack before you order.";
+  "Compare two actual furnace filter sizes in fractions or decimals. Look up 20 nominal sizes, check depth and see which measurements differ before you order.";
 
 const faq: readonly FaqEntry[] = [
   {
     question: "Is the size printed on the box the size that fits?",
     answer: [
-      "The number on the box is a nominal name. The cardboard that fits is the actual size. Read the old filter, then measure the cardboard. Brands vary by a quarter inch. If the opening sits between two sizes, take the smaller actual. A filter that rattles leaks. A filter that has to be forced in collapses. The table on this page lists usual North American cardboard sizes. Match the spec line on the filter you order, because mills differ.",
+      "The number on the box is a nominal name. The cardboard that fits is the actual size. Read the old filter, then measure the cardboard. Brands vary by a quarter inch. If you are between sizes, check the cabinet’s approved replacement part instead of rounding down. A filter that rattles leaks. A filter that has to be forced in collapses. The table on this page lists usual North American cardboard sizes. Match the spec line on the filter you order, because mills differ.",
     ],
   },
   {
@@ -75,14 +62,20 @@ export default function SizeChartPage() {
           headline: title,
           description,
           path: "/furnace-filter-size-depth-chart",
+          dateModified: "2026-12-12",
         })}
       />
       <JsonLd data={faqPageJsonLd(faq)} />
       <GuideHero
         kicker="Measure twice"
-        title="Nominal size and slot-depth chart"
-        dek="The number on the box is a name. The number that fits is the actual cardboard. Depth is a third measurement, not a model suffix you can ignore."
+        title="Furnace filter size chart and fit check"
+        dek="Two filters can have the same label but different depths. Compare the measurements on your current frame with a replacement, then find the printed size in the chart."
       />
+
+      <div className="mt-6" id="compare">
+        <SizeCheck expanded />
+        <a className="ff-text-link mt-4 inline-block" href="#sizes">Skip to the 20-size chart ↓</a>
+      </div>
 
       <div className="prose-fit mt-10">
         <h2>How to measure so the pad actually seats</h2>
@@ -96,47 +89,19 @@ export default function SizeChartPage() {
             without bowing the door.
           </li>
           <li>
-            <strong>Prefer the smaller actual</strong> if you are between sizes. A filter that
-            rattles leaks. A filter you hammer in collapses.
+            <strong>Check the approved part</strong> if you are between sizes. Do not round
+            down or force a tight filter into the slot.
           </li>
           <li>
             <strong>Count the filters.</strong> Some systems use one at the furnace and one at a
             return grille. They are not always the same size.
           </li>
         </ol>
-        <Callout title="×1 is depth, not a version number">
-          16×25×1 means a 1-inch-class depth. 16×25×4 is a different product. Ordering the wrong
-          third number is the most common FilterFit support email we expect to get.
-        </Callout>
-
-        <h2>Typical actual sizes</h2>
+        <h2 id="sizes">Typical actual sizes</h2>
         <p>
-          Actuals below are the usual North American cardboard sizes, not a guarantee for every
-          mill. Always match the spec line on the SKU. If you live on 16×25, continue to the{" "}
-          <Link href="/16x25x1-furnace-filters">16×25×1 MERV comparison</Link>. The 16×25×4 row
-          is that face in a media cabinet —{" "}
-          <Link href="/16x25x4-furnace-filters">16×25×4 comparison</Link>. The same rule covers{" "}
-          <Link href="/20x25x4-furnace-filters">20×25×4</Link>,{" "}
-          <Link href="/16x20x4-furnace-filters">16×20×4</Link>,{" "}
-          <Link href="/20x20x4-furnace-filters">20×20×4</Link>, and{" "}
-          <Link href="/20x30x4-furnace-filters">20×30×4</Link>. If the rack is
-          20×25, use the <Link href="/20x25x1-furnace-filters">20×25×1 guide</Link>. If it is
-          16×20 — often a furnace rack paired with a return-grille filter — use the{" "}
-          <Link href="/16x20x1-furnace-filters">16×20×1 comparison</Link>. If it is 14×25 — a
-          common upflow closet face — use the{" "}
-          <Link href="/14x25x1-furnace-filters">14×25×1 comparison</Link>. If it is 20×20 — a
-          square return that is easy to rotate the wrong way — use the{" "}
-          <Link href="/20x20x1-furnace-filters">20×20×1 comparison</Link>. If it is
-          12×24 — a less-common face that hardware stores often skip — use the{" "}
-          <Link href="/12x24x1-furnace-filters">12×24×1 comparison</Link>. If it is 14×20 — a
-          smaller return and some older air handlers — use the{" "}
-          <Link href="/14x20x1-furnace-filters">14×20×1 comparison</Link>. If it is 20×30 — a
-          long return where cheap 1-inch frames sag — use the{" "}
-          <Link href="/20x30x1-furnace-filters">20×30×1 comparison</Link>. If it is
-          24×30 — a large return grille — use the{" "}
-          <Link href="/24x30x1-furnace-filters">24×30×1 comparison</Link>. If it is
-          24×24 — a less-common square return — use the{" "}
-          <Link href="/24x24x1-furnace-filters">24×24×1 comparison</Link>.
+          Choose the nominal size printed on the frame for a guide to that filter.
+          The actual dimensions below are examples, not guaranteed fits. Confirm all three
+          measurements and your cabinet’s part number before ordering.
         </p>
       </div>
 
@@ -154,24 +119,14 @@ export default function SizeChartPage() {
           <tbody>
             {sizeChart.map((row) => (
               <tr key={row.nominal}>
-                <td className="font-semibold text-ink">{row.nominal}</td>
+                <td className="font-semibold text-ink">
+                  <Link className="ff-text-link" href={`/${row.nominal.replaceAll("×", "x")}-furnace-filters`}>
+                    {row.nominal}
+                  </Link>
+                </td>
                 <td>{row.typicalActual}</td>
                 <td>{row.commonDepths}</td>
-                <td>
-                  {row.notes}
-                  {chartGuideHref[row.nominal] ? (
-                    <>
-                      {" "}
-                      <Link
-                        className="ff-text-link"
-                        href={chartGuideHref[row.nominal]}
-                      >
-                        {row.nominal} comparison
-                      </Link>
-                      .
-                    </>
-                  ) : null}
-                </td>
+                <td>{row.notes}</td>
               </tr>
             ))}
           </tbody>

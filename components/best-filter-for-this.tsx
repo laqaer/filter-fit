@@ -12,6 +12,10 @@ export function BestFilterForThis({ rows }: { rows: readonly BestFilterRow[] }) 
   return (
     <section className="ff-associate mt-10">
       <h2 className="font-serif text-2xl text-ink">Best filter for this</h2>
+      <p className="mt-2 text-sm leading-6 text-ink-soft">
+        <strong>Affiliate disclosure. </strong>
+        {affiliateDisclosure}
+      </p>
       <div className="table-scroll mt-6">
         <table>
           <thead>
@@ -34,7 +38,7 @@ export function BestFilterForThis({ rows }: { rows: readonly BestFilterRow[] }) 
                     href={amazonSearchUrl(row.pick, row.subtag)}
                     {...amazonLinkAttrs}
                   >
-                    {row.pick}
+                    Search Amazon for {row.pick}
                   </a>
                 </td>
               </tr>
@@ -42,10 +46,6 @@ export function BestFilterForThis({ rows }: { rows: readonly BestFilterRow[] }) 
           </tbody>
         </table>
       </div>
-      <p className="mt-2 text-sm leading-6 text-ink-soft">
-        <strong>Affiliate disclosure. </strong>
-        {affiliateDisclosure}
-      </p>
     </section>
   );
 }

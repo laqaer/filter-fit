@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { DecisionTree } from "@/components/decision-tree";
+import { sizeChart } from "@/lib/filters";
 import { guides } from "@/lib/guides";
-import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "FilterFit — Furnace filters by MERV, size, and depth",
-  description: site.description,
+  title: "Furnace filter size chart and MERV comparison | FilterFit",
+  description: "Find your furnace filter size, compare actual dimensions, and check MERV 8, 11 and 13 options for a replacement that matches your existing filter.",
   alternates: { canonical: "/" },
 };
 
@@ -55,12 +55,29 @@ export default function HomePage() {
   return (
     <div>
       <section className="ff-wrap ff-hero">
-        <p className="ff-kicker">Independent filter directory</p>
-        <h1 className="ff-display">Pick a furnace filter by size, slot depth, then MERV</h1>
+        <p className="ff-kicker">Furnace filter size chart</p>
+        <h1 className="ff-display">Find the size on your filter</h1>
         <p className="ff-lede">
-          FilterFit is a comparison hub for homeowners who want MERV 11 or 13 without turning the
-          return into a plugged straw. Nominal size tells you the face. Depth tells you how much
-          media you actually have. MERV is last — not first.
+          Match all three numbers on the frame. The last one is depth.
+          Open a size to check actual measurements and compare MERV 8, 11 and 13.
+        </p>
+        <div className="ff-directory">
+          {[1, 4].map(depth => (
+            <section key={depth}>
+              <h2>{depth}-inch filters</h2>
+              <ul>
+                {sizeChart.filter(row => row.nominal.endsWith(`×${depth}`)).map(row => (
+                  <li key={row.nominal}>
+                    <Link href={`/${row.nominal.replaceAll("×", "x")}-furnace-filters`}>{row.nominal}</Link>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          ))}
+        </div>
+        <p className="mt-5">
+          <Link className="ff-text-link" href="/furnace-filter-size-depth-chart">Compare two actual sizes</Link>
+          {" · "}<a className="ff-text-link" href="#picker">Other depths and MERV ratings</a>
         </p>
       </section>
 

@@ -9,7 +9,6 @@ import { RelatedGuides } from "@/components/related-guides";
 import { brandClasses, mervRows } from "@/lib/filters";
 import { openGraphImage } from "@/lib/metadata";
 import { articleJsonLd, faqPageJsonLd, type FaqEntry } from "@/lib/schema";
-import { site } from "@/lib/site";
 
 const title = "13.25×13.25×4 furnace and air filters";
 const description =
@@ -69,7 +68,7 @@ export default function Size1325x4Page() {
           headline: title,
           description,
           path: "/13.25x13.25x4-furnace-filters",
-          dateModified: site.contentUpdated,
+          dateModified: "2026-12-12",
         })}
       />
       <JsonLd data={faqPageJsonLd(faq)} />

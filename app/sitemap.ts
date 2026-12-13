@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next";
 import { guides } from "@/lib/guides";
 import { site } from "@/lib/site";
 
-const homePageSourceUpdated = "2026-11-26";
+const homePageSourceUpdated = "2026-12-12";
 
 export const dynamic = "force-static";
 

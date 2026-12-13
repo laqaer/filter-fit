@@ -9,11 +9,10 @@ import { RelatedGuides } from "@/components/related-guides";
 import { brandClasses, mervRows } from "@/lib/filters";
 import { openGraphImage } from "@/lib/metadata";
 import { articleJsonLd, faqPageJsonLd, type FaqEntry } from "@/lib/schema";
-import { site } from "@/lib/site";
 
-const title = "16×20×4 furnace and air filters";
+const title = "16×20×4 furnace filters: actual size and MERV";
 const description =
-  "16x20x4 furnace filters and air filters are the same pad. MERV 8, 11, and 13 in a media cabinet. Match actual size. No fake scores.";
+  "Compare actual dimensions for 16x20x4 furnace filters, check your replacement against the old frame and search by MERV 8, 11 or 13.";
 
 const faq: readonly FaqEntry[] = [
   {
@@ -69,15 +68,17 @@ export default function Size16x20x4Page() {
           headline: title,
           description,
           path: "/16x20x4-furnace-filters",
-          dateModified: site.contentUpdated,
+          dateModified: "2026-12-12",
         })}
       />
       <JsonLd data={faqPageJsonLd(faq)} />
       <GuideHero
         kicker="Media cabinet"
-        title="16×20×4 furnace filters and air filters are the same pad"
-        dek="Furnace filter and air filter are two names for this nominal 16×20 media filter. MERV 8, 11, and 13 — match the cabinet model and all three actual dimensions, not the nominal depth alone."
+        title="16×20×4 furnace filters: actual size and MERV"
+        dek="16×20×4 furnace filters and air filters are the same pad size on the label. Actual depth can differ by brand. Match the part specified for your cabinet."
       />
+
+      <AmazonShopExamples face="16x20x4" />
 
       <div className="prose-fit mt-10">
         <p>
@@ -152,8 +153,6 @@ export default function Size16x20x4Page() {
           </tbody>
         </table>
       </div>
-
-      <AmazonShopExamples face="16x20x4" />
 
       <div className="prose-fit mt-10">
         <h2>Brand classes, not a leaderboard</h2>
