@@ -36,7 +36,7 @@
 }
 
 html {
-  --ff-header-offset: 11rem;
+  --ff-header-offset: 6rem;
   background: var(--color-paper);
   color: var(--color-ink);
   scrollbar-color: #1e4d3a #e4dfd2;
@@ -801,8 +801,7 @@ button:focus-visible {
   .ff-directory { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
-#compare, #sizes, #picker, #replacement { scroll-margin-top: 6rem; }
-@media (max-width: 639px) {
+@media (max-width: 739px) {
+  html { --ff-header-offset: 1rem; }
   .ff-header { position: static; }
-  #compare, #sizes, #picker, #replacement { scroll-margin-top: 1rem; }
 }
