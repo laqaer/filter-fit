@@ -14,3 +14,7 @@
 - [16×20×4 furnace and air filters](https://filterfitguide.com/16x20x4-furnace-filters): Nominal 16×20×4 has no single actual size. Furnace filter and air filter name the same pad. Filterbuy lists its standard cut at 15.50 × 19.50 × 3.63 inches.
 - [20×20×4 furnace filters](https://filterfitguide.com/20x20x4-furnace-filters): Nominal 20×20×4 has no single actual size. Filterbuy's 20×20×4 page lists both 19.50 × 19.50 × 3.63 inches and 19.5 × 19.5 × 3.75 inches.
 - [20×30×4 furnace and air filters](https://filterfitguide.com/20x30x4-furnace-filters): Nominal 20×30×4 has no single actual size. Furnace filter and air filter name the same pad. Filterbuy lists one cut at 19.5 × 29.5 × 3.63 inches.
+
+## Model lookup
+- [AprilAire cabinet filters](https://filterfitguide.com/aprilaire-filter-lookup): Original part numbers and TriPure upgrade kits.
+- [Levoit purifier filters](https://filterfitguide.com/levoit-replacement-filters): Match the full air purifier model to a replacement.

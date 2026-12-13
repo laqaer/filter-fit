@@ -96,3 +96,9 @@ offers three tagged searches. Run `node scripts/test-size-guide.mjs`, then
 running, use `SMOKE_BASE_URL=http://127.0.0.1:3100 node scripts/test-size-guide.mjs`
 and `WATCH_BASE_URL=http://127.0.0.1:3100 node scripts/production-watch.mjs`.
 Without the override, the existing daily watch checks live sitemap pages.
+
+### Model lookups
+The home directory links to AprilAire cabinet cross-references and Levoit purifier cartridges.
+Keep lib/catalog.ts in sync with the manufacturer references on each guide. The AprilAire rows
+are first-conversion kits, not drop-in refills. The search box filters static rows locally.
+Run scripts/test-size-guide.mjs with SMOKE_BASE_URL against the export, then scripts/production-watch.mjs after release.

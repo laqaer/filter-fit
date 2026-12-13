@@ -446,7 +446,7 @@ if (process.env.SMOKE_BASE_URL) {
     assert.ok(loc && mod, "sitemap url is missing loc or lastmod");
     lastmodByLoc.set(loc, mod);
   }
-  assert.equal(lastmodByLoc.size, 29, `sitemap url count ${lastmodByLoc.size}`);
+  assert.equal(lastmodByLoc.size, 31, `sitemap url count ${lastmodByLoc.size}`);
   assert.ok(new Set(lastmodByLoc.values()).size > 1, "every sitemap lastmod is the same constant");
   const expectedLastmod = {
     "https://filterfitguide.com": "2026-12-12",
@@ -485,6 +485,15 @@ if (process.env.SMOKE_BASE_URL) {
   }
 
   const home = await readRoute("/");
+  for (const [path, count, sample] of [
+    ["/aprilaire-filter-lookup", 10, "UK213"],
+    ["/levoit-replacement-filters", 12, "LV-H132"],
+  ]) {
+    const page = await readRoute(path);
+    assert.ok(home.includes(`href="${path}"`) && lastmodByLoc.has("https://filterfitguide.com" + path));
+    assert.equal([...page.matchAll(/<a [^>]*href="https:\/\/www\.amazon\.com\/s\?/g)].length, count);
+    assert.ok(page.includes(sample) && page.includes('ItemList'));
+  }
   const chart = await readRoute("/furnace-filter-size-depth-chart");
   assert.match(chart, /<details[^>]*class="ff-check"[^>]*open/);
   for (const { nominal } of sizeChart) {
