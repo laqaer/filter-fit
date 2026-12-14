@@ -1,3 +1,4 @@
+import Script from "next/script";
 import { modelGuides } from "@/lib/model-guides";
 import Image from "next/image";
 import { FilterDiagram } from "@/components/filter-diagram";
@@ -57,6 +58,7 @@ const notes = [
 export default function HomePage() {
   return (
     <div>
+      <Script src="/illustration.js" strategy="afterInteractive" />
       <section className="ff-intro">
         <div className="ff-wrap ff-cover">
           <div>
