@@ -419,6 +419,41 @@ assert.match(pickerSource, /amazonSearchUrl\(/);
 assert.match(pickerSource, /As an Amazon Associate I earn from qualifying purchases/);
 assert.match(pickerSource, /ascsubtag|ff-picker-/);
 
+const quickPickPages = [
+  "app/20x20x1-furnace-filters/page.tsx",
+  "app/20x20x4-furnace-filters/page.tsx",
+  "app/20x25x4-furnace-filters/page.tsx",
+  "app/merv-11-vs-13-1-inch/page.tsx",
+  "app/16x25x1-furnace-filters/page.tsx",
+];
+const quickPickSource = readFileSync("components/amazon-price-quick-pick.tsx", "utf8");
+assert.match(quickPickSource, /amazonSearchUrl\(/);
+assert.match(quickPickSource, /amazonLinkAttrs/);
+assert.match(quickPickSource, /Check today&apos;s Amazon price/);
+assert.match(quickPickSource, /As an Amazon Associate I earn from qualifying purchases/);
+assert.doesNotMatch(quickPickSource, /B0[A-Z0-9]{8}|\$\d/);
+for (const file of quickPickPages) {
+  const source = readFileSync(file, "utf8");
+  const heroAt = source.indexOf("<GuideHero");
+  const pickAt = source.indexOf("<AmazonPriceQuickPick");
+  assert.ok(heroAt >= 0 && pickAt > heroAt, `${file}: quick-pick must follow GuideHero`);
+  assert.equal(source.split("<AmazonPriceQuickPick").length - 1, 1, `${file}: one quick-pick block`);
+}
+for (const href of guides.map((item) => item.href)) {
+  const file = `app${href}/page.tsx`;
+  if (!existsSync(file) || quickPickPages.includes(file)) continue;
+  assert.doesNotMatch(
+    readFileSync(file, "utf8"),
+    /AmazonPriceQuickPick/,
+    `${file}: price CTA is limited to the five high-impression pages`,
+  );
+}
+assert.doesNotMatch(
+  readFileSync("app/page.tsx", "utf8"),
+  /AmazonPriceQuickPick/,
+  "homepage must not gain the price CTA",
+);
+
 console.log(`PASS: ${cases} selector cases and cabinet-sizing regression assertions`);
 
 const TITLE_MIN = 30;
@@ -535,11 +570,32 @@ if (process.env.SMOKE_BASE_URL) {
     const searches = links.filter((url) =>
       ["amazon.com", "www.amazon.com"].includes(url.hostname) &&
       url.pathname === "/s" && url.searchParams.get("k")?.startsWith(`${faceKey} `));
-    assert.equal(searches.length, 3, `${path}: expected exactly three size-specific Amazon searches`);
+    const quickPickFaces = new Set(["16x25x1", "20x20x1", "20x20x4", "20x25x4"]);
+    const expectedSearches = quickPickFaces.has(faceKey) ? 6 : 3;
+    assert.equal(
+      searches.length,
+      expectedSearches,
+      `${path}: expected exactly ${expectedSearches} size-specific Amazon searches`,
+    );
     for (const merv of [8, 11, 13]) {
       assert.ok(searches.some((url) =>
         url.searchParams.get("k") === `${faceKey} merv ${merv} furnace filter` &&
         url.searchParams.get("tag") === "laqaer-20"), `${path}: MERV ${merv} affiliate search missing`);
+      if (quickPickFaces.has(faceKey)) {
+        assert.ok(searches.some((url) =>
+          url.searchParams.get("k") === `${faceKey} merv ${merv} furnace filter multi pack` &&
+          url.searchParams.get("tag") === "laqaer-20" &&
+          url.searchParams.get("ascsubtag") === `quickpick-${faceKey}-merv${merv}`),
+        `${path}: MERV ${merv} multi-pack quick-pick missing`);
+      }
+    }
+    const hasPriceCta =
+      html.includes("Check today's Amazon price") ||
+      html.includes("Check today&#x27;s Amazon price");
+    if (quickPickFaces.has(faceKey)) {
+      assert.ok(hasPriceCta, `${path}: price CTA missing`);
+    } else {
+      assert.equal(hasPriceCta, false, `${path}: unexpected price CTA`);
     }
   }
 

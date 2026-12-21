@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Fragment } from "react";
 import Link from "next/link";
+import { AmazonPriceQuickPick } from "@/components/amazon-price-quick-pick";
 import { AmazonGuideExamples } from "@/components/amazon-shop-examples";
 import { BestFilterForThis } from "@/components/best-filter-for-this";
 import { Callout } from "@/components/callout";
@@ -74,6 +75,28 @@ export default function Merv11Vs13Page() {
         kicker="1-inch slots"
         title="MERV 11 vs 13 when the rack is only an inch deep"
         dek="A 1-inch filter is a thin pack of media. Raising MERV on that pack is not the same upgrade as raising MERV in a 4-inch cabinet."
+      />
+
+      <AmazonPriceQuickPick
+        items={[
+          {
+            pack: "16×25×1 MERV 11 multi-pack",
+            keywords: "16x25x1 merv 11 furnace filter multi pack",
+            subtag: "quickpick-merv11v13-16x25x1-merv11",
+            usual: true,
+          },
+          {
+            pack: "20×25×1 MERV 11 multi-pack",
+            keywords: "20x25x1 merv 11 furnace filter multi pack",
+            subtag: "quickpick-merv11v13-20x25x1-merv11",
+            usual: true,
+          },
+          {
+            pack: "16×25×1 MERV 13 multi-pack",
+            keywords: "16x25x1 merv 13 furnace filter multi pack",
+            subtag: "quickpick-merv11v13-16x25x1-merv13",
+          },
+        ]}
       />
 
       <BestFilterForThis
