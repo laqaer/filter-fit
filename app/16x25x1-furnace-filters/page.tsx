@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Fragment } from "react";
 import Link from "next/link";
+import { AmazonPriceQuickPick, sizeMultiPackPicks } from "@/components/amazon-price-quick-pick";
 import { AmazonShopExamples } from "@/components/amazon-shop-examples";
 import { Callout } from "@/components/callout";
 import { GuideHero } from "@/components/guide-hero";
@@ -113,6 +114,8 @@ export default function Size16x25Page() {
         title="16×25×1 furnace filters, compared without fake scores"
         dek="A nominal 16×25×1 is usually about 15½ × 24½ × ¾ inches. Most homes with a healthy return should buy MERV 11."
       />
+
+      <AmazonPriceQuickPick items={sizeMultiPackPicks("16x25x1", 11)} />
 
       <div className="prose-fit mt-10">
         <p>

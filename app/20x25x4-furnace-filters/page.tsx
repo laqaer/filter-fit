@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Fragment } from "react";
 import Link from "next/link";
+import { AmazonPriceQuickPick, sizeMultiPackPicks } from "@/components/amazon-price-quick-pick";
 import { AmazonShopExamples } from "@/components/amazon-shop-examples";
 import { Callout } from "@/components/callout";
 import { GuideHero } from "@/components/guide-hero";
@@ -77,6 +78,8 @@ export default function Size20x25x4Page() {
         title="20×25×4 furnace filters: actual size and MERV"
         dek="20×25×4 furnace filters and air filters are the same pad size on the label. Actual depth can differ by brand. Match the part specified for your cabinet."
       />
+
+      <AmazonPriceQuickPick items={sizeMultiPackPicks("20x25x4", 13)} />
 
       <AmazonShopExamples face="20x25x4" />
 

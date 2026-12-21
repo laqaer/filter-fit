@@ -61,10 +61,17 @@ for (const path of paths) {
   if (parts.has(path)) assert.equal(queries.size, parts.get(path), path);
   if (sizes.includes(path)) {
     const size = path.slice(1, -"-furnace-filters".length);
+    const quickPickFaces = new Set(["16x25x1", "20x20x1", "20x20x4", "20x25x4"]);
     assert.ok(html.includes("Compare two actual sizes"), path);
-    assert.equal(searches.length, 3, path);
+    assert.equal(searches.length, quickPickFaces.has(size) ? 6 : 3, path);
     for (const merv of [8, 11, 13]) {
       assert.ok(queries.has(`${size} merv ${merv} furnace filter`), `${path}: MERV ${merv}`);
+      if (quickPickFaces.has(size)) {
+        assert.ok(
+          queries.has(`${size} merv ${merv} furnace filter multi pack`),
+          `${path}: MERV ${merv} multi-pack`,
+        );
+      }
     }
   }
 }

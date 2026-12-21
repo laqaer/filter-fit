@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Fragment } from "react";
 import Link from "next/link";
+import { AmazonPriceQuickPick, sizeMultiPackPicks } from "@/components/amazon-price-quick-pick";
 import { AmazonShopExamples } from "@/components/amazon-shop-examples";
 import { Callout } from "@/components/callout";
 import { GuideHero } from "@/components/guide-hero";
@@ -97,6 +98,8 @@ export default function Size20x20Page() {
         title="20×20×1 furnace filters: actual size and MERV"
         dek="The label is nominal. Compare the actual width, height and depth before changing brands."
       />
+
+      <AmazonPriceQuickPick items={sizeMultiPackPicks("20x20x1", 11)} />
 
       <AmazonShopExamples face="20x20x1" />
 
