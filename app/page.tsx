@@ -5,6 +5,7 @@ import { FilterDiagram } from "@/components/filter-diagram";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { DecisionTree } from "@/components/decision-tree";
+import { amazonLinkAttrs, amazonSearchUrl } from "@/lib/amazon";
 import { sizeChart } from "@/lib/filters";
 import { guides } from "@/lib/guides";
 
@@ -52,6 +53,39 @@ const notes = [
         before you order a six-pack.
       </>
     ),
+  },
+] as const;
+
+const homeBuys = [
+  {
+    label: "16×25×1 MERV 11",
+    keywords: "16x25x1 merv 11 furnace filter multi pack",
+    subtag: "ff-home-16x25x1",
+  },
+  {
+    label: "20×25×1 MERV 11",
+    keywords: "20x25x1 merv 11 furnace filter multi pack",
+    subtag: "ff-home-20x25x1",
+  },
+  {
+    label: "16×25×4 MERV 13",
+    keywords: "16x25x4 merv 13 furnace filter multi pack",
+    subtag: "ff-home-16x25x4",
+  },
+  {
+    label: "AprilAire UK213",
+    keywords: "AprilAire UK213 TriPure MERV 13 filter upgrade rails",
+    subtag: "ff-home-aprilaire",
+  },
+  {
+    label: "Levoit Core 300",
+    keywords: "Levoit Core 300-P / Core 300S-P Original filter, two-pack",
+    subtag: "ff-home-levoit",
+  },
+  {
+    label: "everydrop Filter 4",
+    keywords: "everydrop by Whirlpool refrigerator water filter 4 EDR4RXD1 1 pack",
+    subtag: "ff-home-everydrop",
   },
 ] as const;
 
@@ -104,6 +138,27 @@ export default function HomePage() {
         <p className="mt-5">
           <a className="ff-text-link" href="#picker">Other depths and MERV ratings</a>
         </p>
+      </section>
+
+      <section className="ff-wrap ff-hero ff-shop" aria-labelledby="home-quick-buy">
+        <h2 id="home-quick-buy" className="ff-section-title">Shop replacement filters</h2>
+        <p className="mt-2 text-sm text-ink-soft">
+          Amazon searches, not tested picks. As an Amazon Associate I earn from qualifying purchases.
+        </p>
+        <ul className="ff-searches">
+          {homeBuys.map((item) => (
+            <li key={item.subtag}>
+              <a
+                className="ff-buy"
+                aria-label={`Search Amazon for ${item.keywords}`}
+                href={amazonSearchUrl(item.keywords, item.subtag)}
+                {...amazonLinkAttrs}
+              >
+                {item.label} <span aria-hidden="true">↗</span>
+              </a>
+            </li>
+          ))}
+        </ul>
       </section>
 
       <section id="picker" className="ff-band">
