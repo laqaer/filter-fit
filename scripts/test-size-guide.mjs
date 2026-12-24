@@ -453,6 +453,53 @@ assert.doesNotMatch(
   /AmazonPriceQuickPick/,
   "homepage must not gain the price CTA",
 );
+const homeSource = readFileSync("app/page.tsx", "utf8");
+assert.match(homeSource, /amazonSearchUrl\(/);
+assert.match(homeSource, /amazonLinkAttrs/);
+assert.match(homeSource, /As an Amazon Associate I earn from qualifying purchases/);
+assert.match(homeSource, /<h1 className="ff-display">Find your replacement filter<\/h1>/);
+assert.match(homeSource, /<DecisionTree \/>/);
+assert.match(homeSource, /illustration\.js/);
+assert.match(homeSource, /pleated-pair\.webp/);
+const homeBuyQueries = [
+  ["ff-home-16x25x1", "16x25x1 merv 11 furnace filter multi pack", "16×25×1 MERV 11"],
+  ["ff-home-20x25x1", "20x25x1 merv 11 furnace filter multi pack", "20×25×1 MERV 11"],
+  ["ff-home-16x25x4", "16x25x4 merv 13 furnace filter", "16×25×4 MERV 13"],
+  ["ff-home-aprilaire", "AprilAire UK213 TriPure MERV 13 filter upgrade rails", "AprilAire UK213"],
+  ["ff-home-levoit", "Levoit Core 300-P / Core 300S-P Original filter, two-pack", "Levoit Core 300"],
+  ["ff-home-everydrop", "everydrop by Whirlpool refrigerator water filter 4 EDR4RXD1 1 pack", "everydrop Filter 4"],
+];
+for (const [subtag, keywords, label] of homeBuyQueries) {
+  assert.match(homeSource, new RegExp(subtag));
+  assert.match(homeSource, new RegExp(keywords.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")));
+  assert.match(homeSource, new RegExp(label.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")));
+}
+assert.ok(
+  airCabinets.some((item) => item.search === "AprilAire UK213 TriPure MERV 13 filter upgrade rails"),
+  "AprilAire homepage query must match /aprilaire-filter-lookup",
+);
+assert.ok(
+  purifiers.some((item) => item.search === "Levoit Core 300-P / Core 300S-P Original filter, two-pack"),
+  "Levoit homepage query must match /levoit-replacement-filters",
+);
+assert.ok(
+  everydrop.parts.some(
+    (part) => part.search === "everydrop by Whirlpool refrigerator water filter 4 EDR4RXD1 1 pack",
+  ),
+  "everydrop homepage query must match /everydrop-refrigerator-water-filters",
+);
+assert.match(
+  readFileSync("app/16x25x1-furnace-filters/page.tsx", "utf8"),
+  /sizeMultiPackPicks\("16x25x1", 11\)/,
+);
+assert.match(
+  readFileSync("app/merv-11-vs-13-1-inch/page.tsx", "utf8"),
+  /20x25x1 merv 11 furnace filter multi pack/,
+);
+assert.match(
+  readFileSync("components/amazon-price-quick-pick.tsx", "utf8"),
+  /\$\{face\} merv \$\{merv\} furnace filter multi pack/,
+);
 
 console.log(`PASS: ${cases} selector cases and cabinet-sizing regression assertions`);
 
@@ -600,6 +647,33 @@ if (process.env.SMOKE_BASE_URL) {
   }
 
   const home = await readRoute("/");
+  assert.match(home.replace(/\s+/g, " "), /As an Amazon Associate I earn from qualifying purchases/);
+  assert.ok(
+    home.indexOf("As an Amazon Associate") < home.indexOf("https://www.amazon.com/s?"),
+    "/: disclosure must precede the first Amazon search",
+  );
+  const homeLinks = Array.from(home.matchAll(/<a\b([^>]*?)href="([^"]+)"([^>]*)>/g), (match) => ({
+    attrs: `${match[1]} ${match[3]}`,
+    url: new URL(match[2].replaceAll("&amp;", "&"), base),
+  })).filter(({ url }) => ["amazon.com", "www.amazon.com"].includes(url.hostname) && url.pathname === "/s");
+  for (const [subtag, keywords, label] of homeBuyQueries) {
+    const found = homeLinks.find(({ url }) => url.searchParams.get("ascsubtag") === subtag);
+    assert.ok(found, `/: missing homepage buy link ${subtag}`);
+    assert.equal(found.url.searchParams.get("k"), keywords, `/: ${subtag} query`);
+    assert.equal(found.url.searchParams.get("tag"), "laqaer-20", `/: ${subtag} tag`);
+    assert.match(found.attrs, /rel="nofollow sponsored noopener"/, `/: ${subtag} rel`);
+    assert.match(found.attrs, /target="_blank"/, `/: ${subtag} target`);
+    const accessibleName = found.attrs.match(/aria-label="([^"]+)"/)?.[1] ?? "";
+    assert.ok(
+      accessibleName.includes(label),
+      `/: ${subtag} accessible name must include visible label ${label}`,
+    );
+  }
+  assert.equal(
+    homeLinks.filter(({ url }) => url.searchParams.get("ascsubtag")?.startsWith("ff-home-")).length,
+    homeBuyQueries.length,
+    "/: expected exactly six ff-home Amazon searches",
+  );
   for (const [path, count, sample] of [
     [ridgid.path, 13, "VF3501"],
     [everydrop.path, 14, "EDR6V2P"],
