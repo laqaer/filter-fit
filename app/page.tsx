@@ -150,7 +150,7 @@ export default function HomePage() {
             <li key={item.subtag}>
               <a
                 className="ff-buy"
-                aria-label={`Search Amazon for ${item.keywords}`}
+                aria-label={`${item.label}, search Amazon`}
                 href={amazonSearchUrl(item.keywords, item.subtag)}
                 {...amazonLinkAttrs}
               >

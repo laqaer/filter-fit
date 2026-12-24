@@ -462,16 +462,17 @@ assert.match(homeSource, /<DecisionTree \/>/);
 assert.match(homeSource, /illustration\.js/);
 assert.match(homeSource, /pleated-pair\.webp/);
 const homeBuyQueries = [
-  ["ff-home-16x25x1", "16x25x1 merv 11 furnace filter multi pack"],
-  ["ff-home-20x25x1", "20x25x1 merv 11 furnace filter multi pack"],
-  ["ff-home-16x25x4", "16x25x4 merv 13 furnace filter multi pack"],
-  ["ff-home-aprilaire", "AprilAire UK213 TriPure MERV 13 filter upgrade rails"],
-  ["ff-home-levoit", "Levoit Core 300-P / Core 300S-P Original filter, two-pack"],
-  ["ff-home-everydrop", "everydrop by Whirlpool refrigerator water filter 4 EDR4RXD1 1 pack"],
+  ["ff-home-16x25x1", "16x25x1 merv 11 furnace filter multi pack", "16×25×1 MERV 11"],
+  ["ff-home-20x25x1", "20x25x1 merv 11 furnace filter multi pack", "20×25×1 MERV 11"],
+  ["ff-home-16x25x4", "16x25x4 merv 13 furnace filter multi pack", "16×25×4 MERV 13"],
+  ["ff-home-aprilaire", "AprilAire UK213 TriPure MERV 13 filter upgrade rails", "AprilAire UK213"],
+  ["ff-home-levoit", "Levoit Core 300-P / Core 300S-P Original filter, two-pack", "Levoit Core 300"],
+  ["ff-home-everydrop", "everydrop by Whirlpool refrigerator water filter 4 EDR4RXD1 1 pack", "everydrop Filter 4"],
 ];
-for (const [subtag, keywords] of homeBuyQueries) {
+for (const [subtag, keywords, label] of homeBuyQueries) {
   assert.match(homeSource, new RegExp(subtag));
   assert.match(homeSource, new RegExp(keywords.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")));
+  assert.match(homeSource, new RegExp(label.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")));
 }
 assert.ok(
   airCabinets.some((item) => item.search === "AprilAire UK213 TriPure MERV 13 filter upgrade rails"),
@@ -655,13 +656,18 @@ if (process.env.SMOKE_BASE_URL) {
     attrs: `${match[1]} ${match[3]}`,
     url: new URL(match[2].replaceAll("&amp;", "&"), base),
   })).filter(({ url }) => ["amazon.com", "www.amazon.com"].includes(url.hostname) && url.pathname === "/s");
-  for (const [subtag, keywords] of homeBuyQueries) {
+  for (const [subtag, keywords, label] of homeBuyQueries) {
     const found = homeLinks.find(({ url }) => url.searchParams.get("ascsubtag") === subtag);
     assert.ok(found, `/: missing homepage buy link ${subtag}`);
     assert.equal(found.url.searchParams.get("k"), keywords, `/: ${subtag} query`);
     assert.equal(found.url.searchParams.get("tag"), "laqaer-20", `/: ${subtag} tag`);
     assert.match(found.attrs, /rel="nofollow sponsored noopener"/, `/: ${subtag} rel`);
     assert.match(found.attrs, /target="_blank"/, `/: ${subtag} target`);
+    const accessibleName = found.attrs.match(/aria-label="([^"]+)"/)?.[1] ?? "";
+    assert.ok(
+      accessibleName.includes(label),
+      `/: ${subtag} accessible name must include visible label ${label}`,
+    );
   }
   assert.equal(
     homeLinks.filter(({ url }) => url.searchParams.get("ascsubtag")?.startsWith("ff-home-")).length,
