@@ -69,7 +69,7 @@ const homeBuys = [
   },
   {
     label: "16×25×4 MERV 13",
-    keywords: "16x25x4 merv 13 furnace filter multi pack",
+    keywords: "16x25x4 merv 13 furnace filter",
     subtag: "ff-home-16x25x4",
   },
   {

@@ -464,7 +464,7 @@ assert.match(homeSource, /pleated-pair\.webp/);
 const homeBuyQueries = [
   ["ff-home-16x25x1", "16x25x1 merv 11 furnace filter multi pack", "16×25×1 MERV 11"],
   ["ff-home-20x25x1", "20x25x1 merv 11 furnace filter multi pack", "20×25×1 MERV 11"],
-  ["ff-home-16x25x4", "16x25x4 merv 13 furnace filter multi pack", "16×25×4 MERV 13"],
+  ["ff-home-16x25x4", "16x25x4 merv 13 furnace filter", "16×25×4 MERV 13"],
   ["ff-home-aprilaire", "AprilAire UK213 TriPure MERV 13 filter upgrade rails", "AprilAire UK213"],
   ["ff-home-levoit", "Levoit Core 300-P / Core 300S-P Original filter, two-pack", "Levoit Core 300"],
   ["ff-home-everydrop", "everydrop by Whirlpool refrigerator water filter 4 EDR4RXD1 1 pack", "everydrop Filter 4"],
